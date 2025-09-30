@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import IconCloseFullscreen from "@/img/IconCloseFullscreen";
 import IconOpenFullscreen from "@/img/IconOpenFullscreen";
 import { useTranslationsFromUrl } from "@/i18n/translations";
-// import { Tooltip } from "flowbite-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function FullscreenButton({ refDemo }: { refDemo: React.RefObject<HTMLDivElement | null> }) {
   const t = useTranslationsFromUrl(new URL(window.location.href));
@@ -32,8 +32,9 @@ export default function FullscreenButton({ refDemo }: { refDemo: React.RefObject
   const tooltipContent = isFullscreen ? t("fullscreenButton", "exitFullscreen") : t("fullscreenButton", "enterFullscreen");
 
   return (
-    <Tooltip content={tooltipContent} placement="bottom" onClick={toggleFullscreen} className="absolute bg-[rgba(0,0,0,0.5)] text-white top-2 right-2 rounded-md">
-      {isFullscreen ? <IconCloseFullscreen extraClasses="size-8" /> : <IconOpenFullscreen extraClasses="size-8" />}
+    <Tooltip>
+      <TooltipTrigger asChild>{tooltipContent} </TooltipTrigger>
+      <TooltipContent side="bottom">{isFullscreen ? <IconCloseFullscreen extraClasses="size-8" /> : <IconOpenFullscreen extraClasses="size-8" />}</TooltipContent>
     </Tooltip>
   );
 }

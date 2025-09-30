@@ -36,9 +36,9 @@ export const translations = {
     },
     location: {
       title: "Location",
-      address: 'Address: Polígono industrial El Escopar, "B" Street, 28',
+      address: 'B Street, 28, Polígono Industrial El Escopar',
       zipcode: "Postal code",
-      city: "Peralta, Navarra",
+      city: "City: Peralta, Navarra",
       description:
         "We are located in Peralta, locality that is located in the south of the Community of Navarra. Limited to the north with Falces, to the east with Marcilla, to the south with Funes and to the west with Azagra, San Adrián and Andosilla.",
     },
@@ -76,9 +76,9 @@ export const translations = {
     },
     location: {
       title: "Ubicación",
-      address: 'Dirección: Polígono industrial El Escopar, Calle "B", 28',
+      address: 'Dirección: Polígono industrial El Escopar, Calle B, Nº 28',
       zipcode: "Código postal",
-      city: "Peralta, Navarra",
+      city: "Localidad: Peralta, Navarra",
       description:
         "Estamos situados en Peralta, localidad situada en la zona sur de la Comunidad Foral de Navarra. Limita al norte con Falces, al este con Marcilla, al sur con Funes y al oeste con Azagra, San Adrián y Andosilla.",
     },

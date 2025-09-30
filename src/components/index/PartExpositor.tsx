@@ -1,10 +1,10 @@
 import { Suspense, useCallback, useMemo, useRef, useState, useTransition, useEffect } from "react";
 import { Canvas, useLoader } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
-import { TextureLoader, CubeTextureLoader, Vector3, CubeTexture, MeshStandardMaterial, Mesh, Object3D } from "three";
+import { TextureLoader, CubeTextureLoader, Vector3, CubeTexture, MeshStandardMaterial, Mesh } from "three";
 import { ErrorBoundary } from "react-error-boundary";
 import { CameraMovementState, CameraState, ControlledCamera } from "@/components/three/ControlledCamera";
-import { useSpring, animated } from "@react-spring/three";
+import { useSpring, animated } from "@react-spring/web";
 import { useTranslationsFromUrl } from "@/i18n/translations";
 import IconPrevious from "@/img/IconPrevious";
 import IconNext from "@/img/IconNext";
@@ -22,7 +22,7 @@ class Part {
     this.material = material;
     const { nodes } = model;
     // Find the first mesh in the GLTF model dynamically
-    const firstMesh = useMemo(() => Object.values(nodes).find((node) => (node as any).isMesh) as any, [nodes]);
+    const firstMesh = Object.values(nodes).find((node) => (node as any).isMesh) as any;
     if (!firstMesh) {
       console.error("No mesh found in GLTF model: ", Object.values(nodes));
     }
@@ -90,35 +90,28 @@ class BackgroundCube {
   }
 }
 
-function FadeableModel({ visible, part }: { visible: boolean; part: Part }) {
-  const meshRef = useRef<Mesh>(null);
-  const materialRef = useRef<MeshStandardMaterial>(part.material.meshStandardMaterial);
+function FadeableModel({ visible, part, renderOrder }: { visible: boolean; part: Part; renderOrder: number }) {
+  const materialRef = useRef<MeshStandardMaterial>(null);
 
-  useEffect(() => {
-    if (meshRef.current) {
-      meshRef.current.visible = visible;
-    }
-  }, [visible]);
-
-  const { opacity } = useSpring({
-    opacity: visible ? 1 : 0,
-    config: { duration: 500 },
-    onChange: ({ value }) => {
-      if (materialRef.current) {
-        materialRef.current.opacity = value.opacity;
-      }
-    },
-    onRest: () => {
-      if (!visible && meshRef.current) {
-        meshRef.current.visible = false;
-      }
-    },
-  });
+  const [{ opacity }] = useSpring(
+    () => ({
+      from: { opacity: 0 },
+      to: { opacity: visible ? 1 : 0 },
+      config: { duration: 500 },
+      onChange: ({ value }) => {
+        console.log(value.opacity, part.description);
+        if (materialRef.current) {
+          materialRef.current.opacity = value.opacity;
+        }
+      },
+    }),
+    [visible],
+  );
 
   return (
-    <animated.mesh ref={meshRef} geometry={part.geometry} scale={1} visible={visible}>
-      <animated.meshStandardMaterial ref={materialRef} attach="material" {...part.material.meshStandardMaterial} opacity={opacity} transparent />
-    </animated.mesh>
+    <mesh geometry={part.geometry} scale={1} renderOrder={renderOrder} visible={visible}>
+      <meshStandardMaterial ref={materialRef} {...part.material.meshStandardMaterial} transparent opacity={visible ? opacity : 0} />
+    </mesh>
   );
 }
 
@@ -144,7 +137,7 @@ function Scene({ children, isHovered }: { children: React.ReactNode; isHovered: 
   return (
     <>
       {Array.from({ length: lightPositions.length }, (_, i) => (
-        <spotLight key={i} color={"#ffffff"} intensity={200} position={lightPositions[i]} />
+        <spotLight key={i} color={"#ffffff"} intensity={150} position={lightPositions[i]} />
       ))}
       {children}
       <ControlledCamera state={cameraState} />
@@ -218,7 +211,7 @@ export default function PartExpositor() {
               <Canvas className="object-contain" fallback={<CanvasFallback />} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
                 <Scene isHovered={delayedHover}>
                   {parts.map((part, id) => (
-                    <FadeableModel key={id} part={part} visible={currentPartIndex === id} />
+                    <FadeableModel key={id} part={part} visible={currentPartIndex === id} renderOrder={currentPartIndex === id ? 1 : 0} />
                   ))}
                 </Scene>
               </Canvas>

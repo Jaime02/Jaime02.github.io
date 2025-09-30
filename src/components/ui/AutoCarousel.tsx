@@ -1,4 +1,4 @@
-import cn from "@/scripts/cn";
+import { cn } from "@/lib/utils";
 import React, { useEffect, useState } from "react";
 
 export default function AutoCarousel({ children, period = 4000, extraClasses }: { children: React.ReactNode[]; period?: number; extraClasses?: string }) {

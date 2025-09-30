@@ -1,4 +1,3 @@
-// @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import { languages } from "./src/i18n/translations";
@@ -19,7 +18,7 @@ export default defineConfig({
   },
   vite: {
     plugins: [
-      // glsl(),
+      // TODO update Astro to support Tailwind
       tailwindcss(),
     ],
     build: {

@@ -1,15 +1,20 @@
 {
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*", ".prettierrc.js"],
+  "extends": "astro/tsconfigs/base",
+  "include": [".astro/types.d.ts", "**/*", ".prettierrc.js", "astro.config.ts", "eslint.config.js"],
   "exclude": ["dist"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "moduleResolution": "node",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "baseUrl": "./",
     "paths": {
       "@/*": ["./src/*"]
     },
-    // "typeRoots": ["./types.d.ts"]
+    "plugins": [
+      {
+        "name": "@astrojs/ts-plugin"
+      }
+    ]
   }
 }
