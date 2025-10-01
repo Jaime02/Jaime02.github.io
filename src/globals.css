@@ -41,8 +41,10 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --color-darkblue: hsl(237 95% 14%);
+  --color-lightblue: hsl(237 95% 39.1%);
   --color-blue: hsl(237 97% 24%);
+  --color-darkblue: hsl(237 95% 14%);
+
 }
 
 :root {
@@ -122,18 +124,24 @@
   body {
     font-family: "Montserrat Variable", sans-serif;
     interpolate-size: allow-keywords;
-    @apply bg-background text-foreground transition-colors duration-200;
+    @apply bg-background text-foreground transition-colors duration-400;
   }
 
   .pulse {
     border: 1px solid;
     animation: 3s pulse-keyframes ease-in-out infinite;
     text-shadow:
-      1px 5px 8px rgba(16, 16, 16, 0.6),
-      1px 10px 12px rgba(16, 16, 16, 0.6);
+      1px 5px 10px rgba(16, 16, 16, 0.4),
+      1px 10px 14px rgba(16, 16, 16, 0.6);
   }
 
   @keyframes pulse-keyframes {
+    0%,
+    100% {
+      box-shadow:
+        inset 0 0 0px rgba(255, 255, 255, 0),
+        0 0 0px rgba(255, 255, 255, 0);
+    }
     50% {
       box-shadow:
         inset 0 0 20px rgba(255, 255, 255, 0.5),
@@ -142,10 +150,17 @@
   }
 }
 
-@utility clickable {
-  @apply transition-all hover:scale-105 focus:scale-110 active:scale-110 select-none cursor-pointer;
-}
-
 @utility selected-a {
   @apply underline decoration-2 underline-offset-2 pointer-events-none decoration-primary dark:decoration-secondary;
+}
+
+.styled-ul {
+  @apply flex flex-col gap-2;
+  & li {
+    @apply bg-[url(/img/Tuerca.webp)] bg-no-repeat bg-[center_left] pl-8 bg-[length:28px_28px];
+  }
+}
+
+h1 {
+  @apply leading-none text-2xl sm:text-3xl font-bold text-nowrap text-darkblue dark:text-primary;
 }

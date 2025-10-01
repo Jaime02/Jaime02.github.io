@@ -17,7 +17,6 @@ export default class Machine {
     this.materials = materials;
     this.animations = animations;
     this.door = this.nodes["Door"];
-    console.log("Nodes", this.nodes);
 
     // Initialize AnimationMixer
     this.mixer = new THREE.AnimationMixer(this.nodes["Scene"]);
@@ -28,8 +27,6 @@ export default class Machine {
       const action = this.mixer.clipAction(clip);
       this.actions.set(clip.name, action);
     });
-
-    console.log("Actions initialized:", this.actions);
   }
 
   // Get AnimationAction by name
@@ -44,13 +41,11 @@ export default class Machine {
       console.warn(`Animation "${name}" not found.`);
       return;
     }
-    console.log("Action", action);
     action.reset().play();
   }
 
   // Example: Toggle door animation
   toggleDoor() {
-    console.log("Toggling door animation.");
     this.playAnimationByName("Door");
   }
 

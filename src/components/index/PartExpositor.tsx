@@ -1,24 +1,23 @@
 import { Suspense, useCallback, useMemo, useRef, useState, useTransition, useEffect } from "react";
 import { Canvas, useLoader } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
-import { TextureLoader, CubeTextureLoader, Vector3, CubeTexture, MeshStandardMaterial, Mesh } from "three";
+import { TextureLoader, CubeTextureLoader, Vector3, CubeTexture, MeshStandardMaterial } from "three";
 import { ErrorBoundary } from "react-error-boundary";
 import { CameraMovementState, CameraState, ControlledCamera } from "@/components/three/ControlledCamera";
-import { useSpring, animated } from "@react-spring/web";
+import { useSpring } from "@react-spring/web";
 import { useTranslationsFromUrl } from "@/i18n/translations";
 import IconPrevious from "@/img/IconPrevious";
 import IconNext from "@/img/IconNext";
+import { Button } from "@/components/ui/button";
 
 class Part {
-  description: string;
-  material: Material;
   model: any;
+  material: Material;
   object: any;
   geometry: any;
 
-  constructor(model: any, description: string, material: Material) {
+  constructor(model: any, material: Material) {
     this.model = model;
-    this.description = description;
     this.material = material;
     const { nodes } = model;
     // Find the first mesh in the GLTF model dynamically
@@ -99,7 +98,6 @@ function FadeableModel({ visible, part, renderOrder }: { visible: boolean; part:
       to: { opacity: visible ? 1 : 0 },
       config: { duration: 500 },
       onChange: ({ value }) => {
-        console.log(value.opacity, part.description);
         if (materialRef.current) {
           materialRef.current.opacity = value.opacity;
         }
@@ -160,8 +158,8 @@ export default function PartExpositor() {
   let background = BackgroundCube.Estudio();
 
   let parts = [
-    new Part(useGLTF("/blender/PiezaGrupilla/PiezaGrupilla.glb"), "", Material.Steel(background)),
-    new Part(useGLTF("/blender/Simetrica/Simetrica.glb"), "", Material.Aluminium(background)),
+    new Part(useGLTF("/blender/PiezaGrupilla/PiezaGrupilla.glb"), Material.Steel(background)),
+    new Part(useGLTF("/blender/Simetrica/Simetrica.glb"), Material.Aluminium(background)),
   ];
 
   let [currentPartIndex, setCurrentPartIndex] = useState(0);
@@ -191,21 +189,24 @@ export default function PartExpositor() {
   const [isPending, startTransition] = useTransition();
 
   const currentPart = useMemo(() => parts[currentPartIndex], [parts, currentPartIndex]);
-  const requestChangeModel = useCallback(() => {
-    if (!isPending) {
-      startTransition(() => {
-        setCurrentPartIndex((prev) => (prev + 1) % parts.length);
-      });
-    }
-  }, [parts, isPending]);
+  const requestChangeModel = useCallback(
+    (direction: number) => {
+      if (!isPending) {
+        startTransition(() => {
+          setCurrentPartIndex((prev) => (prev + direction + parts.length) % parts.length);
+        });
+      }
+    },
+    [parts, isPending],
+  );
 
   return (
-    <div className="flex flex-col lg:flex-row w-full h-full rounded-lg bg-gray-200 p-4 justify-center">
+    <div className="grid rounded-lg bg-gray-100 dark:bg-slate-800 p-4 justify-center gap-x-4 gap-y-2">
       <Suspense fallback={<SuspenseFallback />}>
-        <div className="grid place-items-center sm:h-[min(60vh,60vw)] min-w-0 max-sm:w-full aspect-square max-w-full rounded-lg overflow-clip">
-          <button onClick={requestChangeModel} className="row-[1] col-[1] z-1 size-8 self-center justify-self-start text-white clickable">
+        <div className="grid place-items-center row-2 lg:row-span-3 sm:h-[min(60vh,60vw)] min-w-0 max-sm:w-full aspect-square max-w-full rounded-lg overflow-clip">
+          <Button onClick={() => requestChangeModel(1)} variant="secondary" size="icon" className="row-[1] col-[1] z-1 self-center justify-self-start ml-2">
             <IconPrevious extraClasses="w-full h-full" />
-          </button>
+          </Button>
           <div className="row-[1] col-[1] min-w-0 min-h-0 max-w-full max-h-full select-none self-stretch justify-self-stretch">
             <ErrorBoundary fallback={<CanvasFallback />}>
               <Canvas className="object-contain" fallback={<CanvasFallback />} onMouseEnter={() => setIsHovered(true)} onMouseLeave={() => setIsHovered(false)}>
@@ -217,16 +218,14 @@ export default function PartExpositor() {
               </Canvas>
             </ErrorBoundary>
           </div>
-          <button onClick={requestChangeModel} className="row-[1] col-[1] z-1 size-8 self-center justify-self-end clickable text-white">
+          <Button onClick={() => requestChangeModel(-1)} variant="secondary" size="icon" className="row-[1] col-[1] z-1 self-center justify-self-end mr-2">
             <IconNext extraClasses="w-full h-full" />
-          </button>
+          </Button>
           <div className="row-[1] col-[1] w-full h-full bg-radial from-blue from-40% to-darkblue"></div>
         </div>
       </Suspense>
-      <div className="flex flex-col gap-2 p-2">
-        <h1 className="text-center text-nowrap">{t("index", "ourProducts")}</h1>
-        <div>{currentPart.description}</div>
-      </div>
+      <h1 className="py-2 lg:col-2 text-center">{t("index", "ourProducts")}</h1>
+      <p className="lg:col-2 row-3 lg:row-2 w-full sm:max-w-[450px] text-pretty">{t("index", "ourProductsDescription")}</p>
     </div>
   );
 }
