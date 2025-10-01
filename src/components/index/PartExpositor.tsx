@@ -157,9 +157,14 @@ export default function PartExpositor() {
   const t = useTranslationsFromUrl(new URL(window.location.href));
   let background = BackgroundCube.Estudio();
 
+  console.log("Loading parts...");
+  const p1 = useGLTF("/blender/PiezaGrupilla/PiezaGrupilla.glb");
+  console.log("P1 check");
+  const p2 = useGLTF("/blender/Simetrica/Simetrica.glb");
+  console.log("P2 check");
   let parts = [
-    new Part(useGLTF("/blender/PiezaGrupilla/PiezaGrupilla.glb"), Material.Steel(background)),
-    new Part(useGLTF("/blender/Simetrica/Simetrica.glb"), Material.Aluminium(background)),
+    new Part(p1, Material.Steel(background)),
+    new Part(p2, Material.Aluminium(background)),
   ];
 
   let [currentPartIndex, setCurrentPartIndex] = useState(0);

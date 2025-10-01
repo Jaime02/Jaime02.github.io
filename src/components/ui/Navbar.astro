@@ -15,8 +15,8 @@ const currentPage = getUrlWithoutLocale(Astro.url);
 ---
 
 <nav class="bg-darkblue shadow-2xl sticky w-full z-20 top-0 start-0">
-  <div class="max-w-screen-2xl flex flex-wrap gap-4 items-center justify-center mx-auto p-4">
-    <a href={getRelativeLocaleUrl(lang, "")} class="inline-flex justify-between mr-auto">
+  <div class="max-w-screen-2xl grid grid-cols-[1fr_auto_auto] lg:flex lg:flex-wrap gap-4 items-center mx-auto p-4">
+    <a href={getRelativeLocaleUrl(lang, "")} class="inline-flex justify-between lg:mr-auto">
       <LogoResano extraClasses="h-12 sm:h-14" />
     </a>
     {
@@ -34,7 +34,7 @@ const currentPage = getUrlWithoutLocale(Astro.url);
     </ButtonNavbarCollapse>
     <div
       id="navbar-content"
-      class="transition-all duration-500 ease-in-out starting:h-2 h-0 hidden lg:flex lg:h-auto lg:flex-row flex-col transition-discrete items-center justify-between overflow-hidden"
+      class="col-span-3 transition-all duration-500 ease-in-out starting:h-2 h-0 hidden lg:flex lg:h-auto lg:flex-row flex-col transition-discrete items-center justify-between overflow-hidden"
     >
       <ul role="listbox" class="flex flex-wrap w-fit mx-auto flex-row items-center gap-4 py-2 px-4 font-medium rounded-lg bg-secondary">
         <li role="option">
