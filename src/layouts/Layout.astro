@@ -3,31 +3,39 @@ import "@/globals.css";
 import Navbar from "@/components/ui/Navbar.astro";
 import { getLangFromUrl } from "@/i18n/translations";
 import { ClientRouter } from "astro:transitions";
+import Footer from "@/components/ui/Footer.astro";
 
 const lang = getLangFromUrl(Astro.url);
 ---
 
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  };
-  const isDark = getThemePreference() === "dark";
-  document.documentElement.classList[isDark ? "add" : "remove"]("dark");
-
-  if (typeof localStorage !== "undefined") {
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains("dark");
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-  }
-</script>
-
 <html {lang}>
   <head>
+    <script is:inline>
+      const theme = (() => {
+        const localStorageTheme = localStorage?.getItem("theme") ?? "";
+        if (["dark", "light"].includes(localStorageTheme)) {
+          return localStorageTheme;
+        }
+        if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+          return "dark";
+        }
+        return "light";
+      })();
+
+      if (theme === "light") {
+        document.documentElement.classList.remove("dark");
+      } else {
+        document.documentElement.classList.add("dark");
+      }
+
+      window.localStorage.setItem("theme", theme);
+      function applyTheme() {
+        localStorage.theme === "dark" ? document.documentElement.classList.add("dark") : document.documentElement.classList.remove("dark");
+      }
+      document.addEventListener("astro:after-swap", applyTheme);
+      applyTheme();
+    </script>
+
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
 
@@ -44,12 +52,13 @@ const lang = getLangFromUrl(Astro.url);
   </head>
   <body class="relative flex flex-col min-h-screen">
     <div
-      class="fixed top-0 left-0 bottom-0 right-0 z-[-2] bg-white dark:bg-neutral-900 bg-radial-[at_50%_50%] dark:bg-radial-[at_50%_40%] dark:from-[rgba(30,20,120,0.4)] dark:to-[rgba(255,255,255,0)]"
+      class="fixed top-0 left-0 bottom-0 right-0 z-[-2] bg-white dark:bg-neutral-900 bg-radial-[at_50%_50%] dark:bg-radial-[at_50%_40%] dark:from-[rgba(30,20,120,0.4)] dark:to-[rgba(255,255,255,0)] transition-colors duration-400"
     >
     </div>
     <Navbar />
     <main class="flex flex-col gap-3 max-2xl:px-4 py-4 h-full grow max-w-screen-2xl w-full mx-auto">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

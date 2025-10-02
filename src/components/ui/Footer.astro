@@ -1,0 +1,23 @@
+---
+import LogoResano from "@/img/LogoResano";
+import LogoGobiernoNavarra from "@/img/LogoGobiernoNavarra";
+import { useTranslationsFromUrl } from "@/i18n/translations";
+
+const t = useTranslationsFromUrl(Astro.url);
+---
+
+<footer class="container mx-auto border-t p-4 space-y-2">
+  <div class="flex md:flex-row gap-4 flex-col items-center">
+    <LogoResano extraClasses="h-10 sm:h-14 min-w-42" secondTextClasses="stroke-black fill-black dark:stroke-white dark:fill-white" />
+    <p class="text-pretty text-sm md:text-base">El proyecto de inversión "Ampliación productiva" ha sido cofinanciado mediante una subvención del Gobierno de Navarra al amparo de la convocatoria de 2023 de Ayudas a la inversión en pymes industriales.</p>
+    <LogoGobiernoNavarra extraClasses="h-10 sm:h-14 min-w-42" secondTextClasses="stroke-black fill-black dark:stroke-white dark:fill-white" />
+  </div>
+  <p class="text-muted-foreground text-center text-sm font-medium">
+    © <span id="copyright-year">{new Date().getFullYear()}</span> Decoletajes Resano. {t("footer", "allRightsReserved")}
+  </p>
+</footer>
+
+<script is:inline>
+  const copyrightYear = document.getElementById("copyright-year");
+  if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
+</script>

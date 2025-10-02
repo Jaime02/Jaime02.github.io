@@ -7,8 +7,7 @@ import react from "@astrojs/react";
 // https://astro.build/config
 export default defineConfig({
   output: "static",
-  site: "https://jaime02.github.io",
-  // base: "/WebTaller/",
+  site: "https://resano.es",
   integrations: [react({
     experimentalReactChildren: true,
   })],

@@ -7,9 +7,12 @@ export default function ButtonNavbarCollapse({ children }: { children: React.Rea
       className="lg:hidden"
       size="icon"
       onClick={() => {
-        document.getElementById("navbar-content")?.classList.toggle("h-0");
-        document.getElementById("navbar-content")?.classList.toggle("hidden");
-        document.getElementById("navbar-content")?.classList.toggle("flex");
+        const navbar = document.getElementById("navbar-content");
+        if (!navbar) return;
+        navbar.classList.toggle("h-0");
+        navbar.classList.toggle("h-auto");
+        navbar.classList.toggle("mt-0");
+        navbar.classList.toggle("mt-4");
       }}
     >
       {children}

@@ -34,6 +34,8 @@ export const translations: Record<Lang, Record<string, Record<string, string>>> 
       material5: "Technical plastics: Delrin, Teflon, Nylon...",
       machinesDescription:
         "We have state-of-the-art automatic CNC lathes capable of producing high-precision parts on a large scale. These machines ensure high productivity and flexibility in machining processes. Thanks to their advanced technology, we optimize production times while maintaining the highest quality. They allow for precise execution of operations such as threading, grooving, drilling, and milling, adapting to the specific needs of each project.",
+      callToAction: "We are here to make your projects a reality",
+      contactUs: "Contact us",
     },
     loadingScreen: {
       title: "Loading...",
@@ -56,6 +58,14 @@ export const translations: Record<Lang, Record<string, Record<string, string>>> 
     },
     contact: {
       title: "Contact",
+      name: "Name",
+      email: "Email",
+      subject: "Subject",
+      message: "Message",
+      send: "Send",
+    },
+    footer: {
+      allRightsReserved: "All rights reserved",
     },
   },
   es: {
@@ -77,8 +87,7 @@ export const translations: Record<Lang, Record<string, Record<string, string>>> 
       ourProducts: "Nuestros productos",
       ourProductsDescription:
         "Estamos especializados en el mecanizado de piezas de revolución mediante tornos CNC automáticos a partir de barras cilíndricas de distintos diámetros y materiales. Nuestros productos se aplican en diversos sectores como la automoción, la maquinaria industrial y el vending, entre otros.",
-      materialsDescription:
-        "Trabajamos con una amplia gama de materiales. Nos adaptamos a las necesidades de cada cliente para ofrecer soluciones personalizadas y eficientes.",
+      materialsDescription: "Trabajamos con una amplia gama de materiales. Nos adaptamos a las necesidades de cada cliente para ofrecer soluciones personalizadas y eficientes.",
       material1: "Acero: F-211 (11Smn30), F-212 (11SmnPb30), F-114 (C45), F-1 (S235JR), F-125...",
       material2: "Acero inoxidable: AISI 303, AISI 304...",
       material3: "Aluminio",
@@ -86,6 +95,8 @@ export const translations: Record<Lang, Record<string, Record<string, string>>> 
       material5: "Plásticos técnicos: Delrin, Teflon, Nylon...",
       machinesDescription:
         "Disponemos de tornos CNC automáticos de última generación, capaces de fabricar a gran escala piezas de alta precisión. Estos equipos garantizan una elevada productividad y flexibilidad en los procesos de mecanizado. Gracias a su tecnología avanzada, optimizamos tiempos de producción manteniendo la máxima calidad. Permiten ejecutar con precisión operaciones como roscado, ranurado, taladrado y fresado, adaptándose a las necesidades de cada proyecto.",
+      callToAction: "Estamos aquí para hacer realidad tus proyectos",
+      contactUs: "Contáctanos",
     },
     loadingScreen: {
       title: "Cargando...",
@@ -108,11 +119,19 @@ export const translations: Record<Lang, Record<string, Record<string, string>>> 
     },
     contact: {
       title: "Contacto",
+      name: "Nombre",
+      email: "Correo electrónico",
+      subject: "Asunto",
+      message: "Mensaje",
+      send: "Enviar",
+    },
+    footer: {
+      allRightsReserved: "Todos los derechos reservados",
     },
   },
 } as const;
 
-type Lang = keyof typeof languages;
+export type Lang = keyof typeof languages;
 type TranslationsType = (typeof translations)[Lang];
 type PageKeys = keyof TranslationsType;
 type KeyOfPage<T extends PageKeys> = keyof TranslationsType[T];

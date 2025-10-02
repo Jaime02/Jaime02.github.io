@@ -1,6 +1,5 @@
-import { ArcballControls, CameraControls } from "@react-three/drei";
+import { CameraControls } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
-
 import { useEffect, useRef } from "react";
 import { Vector3 } from "three";
 

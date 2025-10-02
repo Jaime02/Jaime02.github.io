@@ -7,7 +7,7 @@
     "jsxImportSource": "react",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "baseUrl": "./",
+    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     },
