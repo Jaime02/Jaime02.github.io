@@ -38,11 +38,6 @@ const currentPage = getUrlWithoutLocale(Astro.url);
           </a>
         </li>
         <li role="option">
-          <a href={getRelativeLocaleUrl(lang, "demo")} class={cn("text-lg", currentPage == "/demo/" && "selected-a")}>
-            <Button variant={currentPage == "/demo/" ? "active" : "outline"}>Demo</Button>
-          </a>
-        </li>
-        <li role="option">
           <a href={getRelativeLocaleUrl(lang, "location")} class={cn("text-lg", currentPage == "/location/" && "selected-a")}
             ><Button variant={currentPage == "/location/" ? "active" : "outline"}>{t("navbar", "location")}</Button></a
           >
