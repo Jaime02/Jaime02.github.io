@@ -200,9 +200,9 @@ export default function PartExpositor() {
   );
 
   return (
-    <div className="grid rounded-lg bg-gray-100 dark:bg-slate-800 p-4 justify-center gap-x-4 gap-y-2">
+    <div className="grid rounded-lg bg-gray-100 dark:bg-slate-800 p-4 justify-center gap-x-4 gap-y-2 shadow-lg">
       <Suspense fallback={<SuspenseFallback />}>
-        <div className="grid place-items-center row-2 justify-self-center lg:row-span-3 sm:h-[min(60vh,60vw)] min-w-0 max-sm:w-full aspect-square max-w-full rounded-lg overflow-clip">
+        <div className="grid place-items-center row-2 shadow-lg justify-self-center lg:row-span-3 sm:h-[min(60vh,60vw)] min-w-0 max-sm:w-full aspect-square max-w-full rounded-lg overflow-clip">
           <Button onClick={() => requestChangeModel(1)} variant="secondary" size="icon" className="row-[1] col-[1] z-1 self-center justify-self-start ml-2">
             <IconPrevious extraClasses="w-full h-full" />
           </Button>

@@ -1,19 +1,23 @@
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import { languages } from "./src/i18n/translations";
+import { defaultLocale, languages } from "./src/i18n/translations";
 import react from "@astrojs/react";
+import sitemap from "@astrojs/sitemap";
 // import glsl from "vite-plugin-glsl";
 
 // https://astro.build/config
 export default defineConfig({
   output: "static",
   site: "https://resano.es",
-  integrations: [react({
-    experimentalReactChildren: true,
-  })],
+  integrations: [
+    react({
+      experimentalReactChildren: true,
+    }),
+    sitemap(),
+  ],
   i18n: {
     locales: Object.keys(languages),
-    defaultLocale: "en",
+    defaultLocale: defaultLocale,
   },
   vite: {
     plugins: [

@@ -1,11 +1,12 @@
 ---
 import "@/globals.css";
-import Navbar from "@/components/ui/Navbar.astro";
-import { getLangFromUrl } from "@/i18n/translations";
+import Navbar from "@/components/shared/Navbar.astro";
+import { getLangFromUrl, useTranslations } from "@/i18n/translations";
 import { ClientRouter } from "astro:transitions";
-import Footer from "@/components/ui/Footer.astro";
+import Footer from "@/components/shared/Footer.astro";
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <html {lang}>
@@ -44,8 +45,10 @@ const lang = getLangFromUrl(Astro.url);
     <link rel="shortcut icon" href="/favicon/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
 
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={t("layout", "metaDescription")} />
     <title>Resano Innovación</title>
 
     <ClientRouter />
@@ -56,7 +59,7 @@ const lang = getLangFromUrl(Astro.url);
     >
     </div>
     <Navbar />
-    <main class="flex flex-col gap-3 max-2xl:px-4 py-4 h-full grow max-w-screen-2xl w-full mx-auto">
+    <main class="flex flex-col items-center gap-3 max-2xl:px-4 py-4 h-full grow max-w-screen-2xl w-full mx-auto">
       <slot />
     </main>
     <Footer />

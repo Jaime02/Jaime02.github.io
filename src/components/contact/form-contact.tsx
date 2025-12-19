@@ -12,10 +12,10 @@ export default function FormContact() {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
-    const subject = formData.get("subject") as string || "(No Subject)";
-    const message = formData.get("message") as string || "No Message)";
+    const subject = (formData.get("subject") as string) || "(No Subject)";
+    const message = (formData.get("message") as string) || "No Message)";
 
-    const emailParts = ['info', 'es', 'resano'];
+    const emailParts = ["info", "es", "resano"];
     const targetEmail = `${emailParts[0]}@${emailParts[2]}.${emailParts[1]}`;
 
     const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;

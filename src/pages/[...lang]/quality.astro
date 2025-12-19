@@ -1,0 +1,21 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { getLangFromUrl, useTranslationsFromUrl } from "@/i18n/translations";
+
+export function getStaticPaths() {
+  return [{ params: { lang: undefined } }, { params: { lang: "en" } }, { params: { lang: "es" } }];
+}
+
+const t = useTranslationsFromUrl(Astro.url);
+const currentLocale = getLangFromUrl(Astro.url);
+---
+
+<Layout>
+  <h1 class="text-center text-2xl font-medium">{t("quality", "title")}</h1>
+  <p class="max-w-3xl">{t("quality", "description")} <span class="font-bold text-nowrap">ISO 9001:2015</span> {t("quality", "description2")}</p>
+  <img
+    src={currentLocale == "es" ? "/img/PoliticaDeCalidad.webp" : "/img/QualityPolicy.webp"}
+    alt={t("quality", "title")}
+    class="shadow-[0_0_10px_10px_rgba(0,0,0,0.1)] rounded-lg max-h-[140vh] my-2"
+  />
+</Layout>

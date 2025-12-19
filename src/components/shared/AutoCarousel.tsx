@@ -10,7 +10,7 @@ export default function AutoCarousel({ children, period = 4000, extraClasses }: 
     const intervalId = setInterval(() => {
       if (isHovered) {
         return;
-      };
+      }
       setCurrentIndex((index) => (index + 1) % images.length);
     }, period);
     return () => clearInterval(intervalId);

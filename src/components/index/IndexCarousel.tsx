@@ -1,4 +1,4 @@
-import AutoCarousel from "@/components/ui/AutoCarousel";
+import AutoCarousel from "@/components/shared/AutoCarousel";
 
 export default function IndexCarousel() {
   return (

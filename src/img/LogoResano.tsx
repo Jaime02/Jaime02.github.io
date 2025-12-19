@@ -1,4 +1,4 @@
-export default function LogoResano({ extraClasses, secondTextClasses = "stroke-white fill-white" }: { extraClasses?: string, secondTextClasses?: string }) {
+export default function LogoResano({ extraClasses, secondTextClasses = "stroke-white fill-white" }: { extraClasses?: string; secondTextClasses?: string }) {
   return (
     <svg className={extraClasses} viewBox="0 0 785 212">
       <g fill="#da2a1e">

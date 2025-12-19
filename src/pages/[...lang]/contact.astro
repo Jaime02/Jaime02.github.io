@@ -10,6 +10,45 @@ const t = useTranslationsFromUrl(Astro.url);
 ---
 
 <Layout>
+  <script>
+    function getPhone() {
+      return ["415", "754", "948", "+34"].reverse().join(" ");
+    }
+
+    function getEmail() {
+      return ["info", "resano", "es"].join("@").replace("@es", ".es");
+    }
+
+    function injectContactInfo() {
+      const emailEl = document.getElementById("contact-email");
+      const phoneEl = document.getElementById("contact-phone");
+
+      if (emailEl) {
+        emailEl.textContent = getEmail();
+        emailEl.classList.remove("text-gray-500");
+
+        const link = document.createElement("a");
+        link.href = `mailto:${getEmail()}`;
+        link.textContent = getEmail();
+        emailEl.innerHTML = "";
+        emailEl.appendChild(link);
+      }
+      if (phoneEl) {
+        phoneEl.textContent = getPhone();
+        phoneEl.classList.remove("text-gray-500");
+      }
+    }
+
+    document.addEventListener("astro:page-load", injectContactInfo);
+  </script>
   <h1 class="text-center text-2xl font-medium">{t("contact", "title")}</h1>
-  <FormContact client:only/>
+  <p class="text-lg font-bold">
+    {t("contact", "email")}: <span id="contact-email" class="text-gray-500">...</span>
+  </p>
+  <p class="text-lg font-bold">
+    {t("contact", "phone")}: <span id="contact-phone" class="text-gray-500">...</span>
+  </p>
+  <div class="bg-primary h-2 w-40 rounded-full"></div>
+  <h2 class="text-lg font-medium">{t("contact", "sendUsAnEmail")}</h2>
+  <FormContact client:only />
 </Layout>

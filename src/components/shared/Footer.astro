@@ -7,9 +7,12 @@ const t = useTranslationsFromUrl(Astro.url);
 ---
 
 <footer class="container mx-auto border-t p-4 space-y-2">
-  <div class="flex md:flex-row gap-4 flex-col items-center">
+  <div class="flex md:flex-row md:gap-6 gap-4 flex-col items-center">
     <LogoResano extraClasses="h-10 sm:h-14 min-w-42" secondTextClasses="stroke-black fill-black dark:stroke-white dark:fill-white" />
-    <p class="text-pretty text-sm md:text-base">El proyecto de inversión "Ampliación productiva" ha sido cofinanciado mediante una subvención del Gobierno de Navarra al amparo de la convocatoria de 2023 de Ayudas a la inversión en pymes industriales.</p>
+    <p class="text-sm text-center max-w-200">
+      El proyecto de inversión "Ampliación productiva" ha sido cofinanciado mediante una subvención del Gobierno de Navarra al amparo de la convocatoria de 2023 de Ayudas a la
+      inversión en pymes industriales.
+    </p>
     <LogoGobiernoNavarra extraClasses="h-10 sm:h-14 min-w-42" secondTextClasses="stroke-black fill-black dark:stroke-white dark:fill-white" />
   </div>
   <p class="text-muted-foreground text-center text-sm font-medium">

@@ -44,7 +44,6 @@
   --color-lightblue: hsl(237 95% 39.1%);
   --color-blue: hsl(237 97% 24%);
   --color-darkblue: hsl(237 95% 14%);
-
 }
 
 :root {
@@ -163,4 +162,8 @@
 
 h1 {
   @apply leading-none text-2xl sm:text-3xl font-bold text-nowrap text-darkblue dark:text-primary;
+}
+
+p {
+  @apply text-pretty;
 }

@@ -8,11 +8,7 @@ export default class Machine {
   mixer: THREE.AnimationMixer;
   actions: Map<string, THREE.AnimationAction>;
 
-  constructor(
-    nodes: { [name: string]: THREE.Object3D },
-    materials: { [name: string]: THREE.Material },
-    animations: THREE.AnimationClip[]
-  ) {
+  constructor(nodes: { [name: string]: THREE.Object3D }, materials: { [name: string]: THREE.Material }, animations: THREE.AnimationClip[]) {
     this.nodes = nodes;
     this.materials = materials;
     this.animations = animations;

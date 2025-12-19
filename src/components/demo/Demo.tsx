@@ -6,7 +6,7 @@ import { SceneContextProvider, useSceneContext } from "@/components/demo/SceneCo
 import { ControlledCamera } from "../three/ControlledCamera";
 
 function Scene() {
-  const {cameraState, scene, currentHtmlComponent} = useSceneContext();
+  const { cameraState, scene, currentHtmlComponent } = useSceneContext();
 
   return (
     <>
@@ -14,7 +14,7 @@ function Scene() {
       <pointLight position={[0, 3, 1]} intensity={4} decay={0.8} />
       <primitive object={scene} />
       {currentHtmlComponent}
-      <ControlledCamera state={cameraState}/>
+      <ControlledCamera state={cameraState} />
     </>
   );
 }
@@ -24,10 +24,7 @@ export default function DemoComponent() {
   /* <FullScreenButton refDemo={refDemo} /> */
 
   return (
-    <div
-      ref={refDemo}
-      className="aspect-video max-w-full max-h-[90vh] relative w-full"
-    >
+    <div ref={refDemo} className="aspect-video max-w-full max-h-[90vh] relative w-full">
       <Suspense fallback={<LoadingScreen />}>
         <Canvas gl={{ antialias: true }} className="max-w-full rounded-md">
           <SceneContextProvider>

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import * as BufferGeometryUtils from 'three/addons/utils/BufferGeometryUtils.js';
+import * as BufferGeometryUtils from "three/addons/utils/BufferGeometryUtils.js";
 
 export default function RoundEdgedBox(
   width: number,
@@ -9,7 +9,7 @@ export default function RoundEdgedBox(
   widthSegments: number,
   heightSegments: number,
   depthSegments: number,
-  smoothness: number
+  smoothness: number,
 ) {
   width = width || 1;
   height = height || 1;

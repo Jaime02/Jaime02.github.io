@@ -1,8 +1,8 @@
 ---
 import { Button } from "@/components/ui/button";
-import ButtonNavbarCollapse from "@/components/ui/button-navbar-collapse";
+import ButtonNavbarCollapse from "@/components/shared/button-navbar-collapse";
 import LogoResano from "@/img/LogoResano";
-import ThemeSelector from "@/components/ui/ThemeSelector";
+import ThemeSelector from "@/components/shared/ThemeSelector";
 import { getLangFromUrl, useTranslations, getUrlWithoutLocale } from "@/i18n/translations";
 import EnglishFlag from "@/img/EnglishFlag";
 import SpainFlag from "@/img/SpainFlag";
@@ -32,19 +32,24 @@ const currentPage = getUrlWithoutLocale(Astro.url);
       <ul role="listbox" class="flex flex-wrap w-fit mx-auto flex-row items-center gap-4 py-2 px-4 font-medium rounded-lg bg-secondary">
         <li role="option">
           <a href={getRelativeLocaleUrl(lang, "")} class={cn("text-lg", currentPage == "/" && "selected-a")}>
-            <Button variant={currentPage == "/" ? "active" : "outline"}>
+            <Button variant={currentPage == "/" ? "default" : "outline"}>
               {t("navbar", "home")}
             </Button>
           </a>
         </li>
         <li role="option">
           <a href={getRelativeLocaleUrl(lang, "location")} class={cn("text-lg", currentPage == "/location/" && "selected-a")}
-            ><Button variant={currentPage == "/location/" ? "active" : "outline"}>{t("navbar", "location")}</Button></a
+            ><Button variant={currentPage == "/location/" ? "default" : "outline"}>{t("navbar", "location")}</Button></a
           >
         </li>
         <li role="option">
           <a href={getRelativeLocaleUrl(lang, "contact")} class={cn("text-lg", currentPage == "/contact/" && "selected-a")}
-            ><Button variant={currentPage == "/contact/" ? "active" : "outline"}>{t("navbar", "contact")}</Button></a
+            ><Button variant={currentPage == "/contact/" ? "default" : "outline"}>{t("navbar", "contact")}</Button></a
+          >
+        </li>
+        <li role="option">
+          <a href={getRelativeLocaleUrl(lang, "quality")} class={cn("text-lg", currentPage == "/quality/" && "selected-a")}
+            ><Button variant={currentPage == "/quality/" ? "default" : "outline"}>{t("navbar", "quality")}</Button></a
           >
         </li>
         <ThemeSelector client:load label={t("navbar", "toggleTheme")} />
